@@ -151,6 +151,32 @@ PasswordAuthentication no
 
 ### 3.2 Gateway Yönetimi
 
+#### 3.2.1 Gateway Bind Seçenekleri
+
+| Seçenek | Güvenlik | Telegram Çalışır? | Öneri |
+|---------|----------|-------------------|-------|
+| **Loopback (127.0.0.1)** | ⭐⭐⭐ En Yüksek | ✅ Evet | **ÖNERİLEN** |
+| LAN (0.0.0.0) | ⭐ Düşük | ✅ Evet | ❌ Riskli |
+| Tailnet (Tailscale) | ⭐⭐⭐ Yüksek | ✅ Evet | Alternatif |
+| Auto | ⭐⭐ Orta | ✅ Evet | İdare eder |
+
+> **Önemli**: Loopback (127.0.0.1) seçin. Telegram polling kullanır, webhook değil. Port 18789 dışarıya kapalıdır.
+
+#### 3.2.2 Systemd Servisi (7/24 Çalışma)
+
+```bash
+# Kurulum sırasında veya sonradan:
+openclaw gateway install-service
+
+# Servis yönetimi
+systemctl --user status openclaw-gateway
+systemctl --user restart openclaw-gateway
+systemctl --user enable openclaw-gateway  # Otomatik başlatma
+
+# Log izleme
+journalctl --user -u openclaw-gateway -f
+```
+
 ```bash
 # Gateway'i başlat
 openclaw gateway start
@@ -160,9 +186,6 @@ openclaw gateway stop
 
 # Config değişikliği sonrası yeniden başlat
 openclaw gateway restart
-
-# Durum kontrolü
-systemctl --user status openclaw-gateway
 
 # Logları canlı izle
 journalctl --user -u openclaw-gateway -f
