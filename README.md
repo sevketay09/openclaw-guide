@@ -313,9 +313,9 @@ openclaw config set models.failover "openrouter/meta-llama/llama-3.1-8b-instruct
 
 | Model ID | Özellik |
 |:---|:---|
-| `openrouter/minimax/minimax-m2.7` | Güçlü, ücretsiz |
-| `openrouter/minimax/minimax-m2.5` | Hızlı |
-| `openrouter/deepseek/deepseek-v3.2` | Dengeli |
+| `openrouter/minimax/minimax-m2.7` |
+| `openrouter/minimax/minimax-m2.5` |
+| `openrouter/deepseek/deepseek-v3.2` |
 
 ### 5.3 Model Değiştirme
 
